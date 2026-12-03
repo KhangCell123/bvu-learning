@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BVU Learning - Student Portal</title>
+<style>
+:root{--navy:#123456;--navy2:#204f78;--orange:#f58220;--bg:#f4f6fa;--text:#1b2d43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--text)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;flex-shrink:0;background:#102f53;color:white;padding:24px 16px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:13px;padding:8px 10px 26px;border-bottom:1px solid #ffffff25}
+.logo{width:50px;height:50px;border-radius:12px;background:var(--orange);display:grid;place-items:center;font-size:21px;font-weight:900}
+.brand b{font-size:19px;letter-spacing:.4px}.brand small{display:block;color:#bdcfe0;font-size:11px;letter-spacing:1px;margin-top:3px}
+.navlabel{font-size:11px;color:#a9bfd5;font-weight:bold;letter-spacing:1px;padding:25px 12px 10px}
+.nav button{width:100%;border:0;background:transparent;color:#dce7f1;text-align:left;padding:14px 13px;border-radius:9px;margin:2px 0;font-size:14px}
+.nav button:hover,.nav button.active{background:#24496e;color:white}.nav button.active{border-left:3px solid var(--orange);padding-left:10px}
+.sidefoot{margin-top:auto;background:#1c4168;padding:14px;border-radius:9px;font-size:12px;line-height:1.6;color:#dce7f1}
+main{flex:1;min-width:0}.topbar{height:72px;background:white;border-bottom:1px solid #e8edf2;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.search{width:270px;border:1px solid #e1e7ee;border-radius:9px;padding:12px;background:#fafbfd}
+.user{display:flex;align-items:center;gap:12px;font-size:13px}.avatar{width:40px;height:40px;border-radius:50%;background:#ffead8;color:#bd5d0c;display:grid;place-items:center;font-weight:bold}
+.content{max-width:1300px;margin:auto;padding:25px}.page{display:none}.page.active{display:block}
+h1{font-size:27px;margin:0 0 8px;color:#173653}h2{font-size:17px;margin:0 0 14px;color:#173653}p{line-height:1.6}.muted{font-size:12px;color:#8492a2}
+.hero{background:linear-gradient(110deg,#12365e,#24577f);border-radius:14px;color:white;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;min-height:240px}
+.hero h1{color:white;font-size:30px;line-height:1.3}.hero p{font-size:14px;color:#d8e6f3}.hero .cap{font-size:75px;margin-right:30px}
+.btn{background:var(--orange);border:0;color:white;padding:11px 16px;border-radius:8px;font-weight:bold;font-size:13px}.btn:hover{background:#df6e12}.btn.secondary{background:#eaf0f6;color:#244663}.btn.outline{background:white;color:#244663;border:1px solid #dce4ec}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 27px}.stat,.panel{background:white;border:1px solid #e8edf2;border-radius:11px;padding:17px}
+.stat{display:flex;align-items:center;gap:13px}.staticon{width:42px;height:42px;background:#fff0e2;border-radius:10px;display:grid;place-items:center;font-size:19px}
+.stat strong{font-size:23px;display:block;color:#163b60}.stat span{font-size:11px;color:#8290a0}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:23px 0 13px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.course{background:white;border:1px solid #e8edf2;border-radius:11px;overflow:hidden}
+.courseart{height:112px;background:linear-gradient(120deg,#173c62,#39709b);color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.courseart.orange{background:linear-gradient(120deg,#df7621,#f7a451)}.courseart.teal{background:linear-gradient(120deg,#226d70,#54a5a1)}
+.courseart b{font-size:29px}.courseart span{font-size:35px}.coursebody{padding:15px}.coursebody h3{font-size:15px;margin:0 0 8px}.coursebody p{font-size:12px;color:#8491a1;margin:0 0 13px}
+.progress{height:6px;background:#edf0f4;border-radius:8px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:var(--orange)}
+.coursefoot{display:flex;justify-content:space-between;font-size:11px;color:#8592a2}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:15px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #edf0f4}.item:last-child{border:0}
+.item strong{display:block;font-size:13px}.item small{font-size:11px;color:#8995a3}.tag{font-size:10px;background:#fff1e5;color:#bb651b;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.field{border:1px solid #dce3eb;border-radius:8px;padding:11px 12px;background:white;font-size:13px;outline:none;color:#283b50}.field:focus{border-color:var(--orange)}
+.docgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.document{display:flex;align-items:center;gap:13px;padding:15px;background:white;border:1px solid #e9edf2;border-radius:10px}.pdf{background:#fff0e9;color:#d55d3d;padding:13px;border-radius:8px;font-weight:bold}.document>div:nth-child(2){flex:1;min-width:0}.document strong{font-size:13px;display:block}.document small{font-size:11px;color:#8b96a4}
+.notice{background:#fff8ed;border:1px solid #ffe4c5;color:#8c5a26;padding:13px;border-radius:8px;font-size:12px;margin:15px 0}
+.tablewrap{overflow:auto;background:white;border:1px solid #e9edf2;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}th,td{padding:14px;border-bottom:1px solid #edf0f4}th{background:#f8fafc;color:#718096;font-size:10px}
+.quizbox{background:white;padding:22px;border:1px solid #e9edf2;border-radius:11px;max-width:760px}.option{display:flex;gap:10px;align-items:center;padding:13px;border:1px solid #e2e8ef;border-radius:8px;margin:9px 0;font-size:13px;cursor:pointer}.option:has(input:checked){border-color:var(--orange);background:#fff8f1}
+.forumpost{background:white;border:1px solid #e9edf2;border-radius:10px;padding:17px;margin-bottom:12px}.forumpost strong{font-size:14px}.forumpost p{font-size:13px;color:#65768a}
+.chatbox{background:white;border:1px solid #e9edf2;border-radius:11px;display:flex;flex-direction:column;height:490px;max-width:850px}.chathead{padding:16px;border-bottom:1px solid #edf0f4;font-weight:bold;color:#183c62}.messages{flex:1;padding:18px;overflow:auto}.bubble{max-width:85%;padding:12px 14px;border-radius:10px;background:#eef3f8;font-size:13px;line-height:1.65;margin:8px 0;white-space:pre-wrap}.bubble.me{margin-left:auto;background:#fff0e2;color:#65401f}.chatinput{padding:13px;border-top:1px solid #edf0f4;display:flex;gap:9px}.empty{text-align:center;padding:30px;color:#8a97a6;font-size:13px}
+footer{text-align:center;padding:28px 5px 5px;color:#94a0ad;font-size:11px}.mobilemenu{display:none}
+@media(max-width:850px){.sidebar{width:205px}.content{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.app{display:block}.sidebar{display:none;position:absolute;z-index:5;width:245px;min-height:100vh;box-shadow:8px 0 20px #0002}.sidebar.open{display:flex}.mobilemenu{display:block;border:0;background:#edf2f7;border-radius:7px;padding:9px}.topbar{height:62px;padding:0 12px}.search{width:43%;padding:9px}.user span{display:none}.content{padding:14px}.hero{padding:21px;min-height:210px}.hero h1{font-size:23px}.hero .cap{font-size:48px;margin:0}.cards,.docgrid,.two{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:11px;gap:8px}.stat strong{font-size:19px}.staticon{width:34px;height:34px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">BVU</div><div><b>BVU LEARNING</b><small>UNIVERSITY PORTAL</small></div></div>
+ <nav class="nav">
+  <div class="navlabel">TỔNG QUAN</div>
+  <button class="active" data-page="home">⌂　Trang chủ</button><button data-page="courses">▤　Khóa học</button>
+  <div class="navlabel">HỌC TẬP</div>
+  <button data-page="materials">▧　Kho tài liệu</button><button data-page="assignments">✎　Bài tập</button><button data-page="quiz">☑　Kiểm tra trắc nghiệm</button>
+  <div class="navlabel">CỘNG ĐỒNG</div>
+  <button data-page="forum">◎　Diễn đàn sinh viên</button><button data-page="tutor">✧　Gia sư AI</button>
+ </nav>
+ <div class="sidefoot">🎓 <b>BVU – Knowledge for Success</b><br>Không ngừng học hỏi, không ngừng phát triển.</div>
+</aside>
+<main>
+ <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="mobilemenu" id="menu">☰</button><input class="search" id="globalSearch" placeholder="⌕  Tìm khóa học..."></div><div class="user"><div class="avatar">SV</div><span><b>Sinh viên BVU</b><br><small style="color:#8793a2">Tài khoản demo</small></span></div></header>
+ <div class="content">
+ <section class="page active" id="page-home">
+  <div class="hero"><div><div style="font-size:12px;letter-spacing:1.5px;color:#ffbd7c;font-weight:bold">BVU STUDENT PORTAL</div><h1>Chào mừng đến với<br>BVU Learning!</h1><p>Học tập chủ động – Kết nối tri thức – Chinh phục tương lai.</p><button class="btn" data-go="courses">Khám phá khóa học →</button></div><div class="cap">🎓</div></div>
+  <div class="stats"><div class="stat"><div class="staticon">📚</div><div><strong id="statCourses">06</strong><span>Khóa học</span></div></div><div class="stat"><div class="staticon">📄</div><div><strong id="statDocs">04</strong><span>Tài liệu</span></div></div><div class="stat"><div class="staticon">✍️</div><div><strong id="statTasks">03</strong><span>Bài tập</span></div></div><div class="stat"><div class="staticon">🏆</div><div><strong id="statScore">0</strong><span>Điểm kiểm tra gần nhất</span></div></div></div>
+  <div class="sectionhead"><h2>Khóa học nổi bật</h2><button class="btn outline" data-go="courses">Xem tất cả →</button></div><div class="cards" id="homeCourses"></div>
+  <div class="sectionhead"><h2>Lịch học và công việc</h2><span class="muted">Hoạt động gần đây</span></div>
+  <div class="two"><div class="panel"><h2>📌 Công việc cần hoàn thành</h2><div class="item"><div><strong>Bài tập HTML & CSS</strong><small>Lập trình Web · Hạn: 10/12</small></div><span class="tag">Đang làm</span></div><div class="item"><div><strong>Ôn tập Marketing</strong><small>Marketing căn bản · Hạn: 12/12</small></div><span class="tag">Chưa làm</span></div><div class="item"><div><strong>Kiểm tra chương 1</strong><small>Quản trị kinh doanh</small></div><span class="tag">Sắp tới</span></div></div><div class="panel"><h2>⚡ Truy cập nhanh</h2><div class="item"><strong>📄 Kho tài liệu học tập</strong><button class="btn secondary" data-go="materials">Mở</button></div><div class="item"><strong>☑ Bài kiểm tra</strong><button class="btn secondary" data-go="quiz">Mở</button></div><div class="item"><strong>✧ Gia sư AI</strong><button class="btn secondary" data-go="tutor">Mở</button></div></div></div>
+ </section>
+ <section class="page" id="page-courses"><h1>Danh sách khóa học</h1><p class="muted">Khám phá và tham gia các khóa học dành cho sinh viên BVU.</p><div class="toolbar"><input class="field" id="courseSearch" placeholder="Tìm kiếm khóa học..."><select class="field" id="courseFilter"><option value="all">Tất cả lĩnh vực</option><option value="IT">Công nghệ thông tin</option><option value="Business">Kinh tế & Quản trị</option><option value="Language">Ngoại ngữ</option></select></div><div class="cards" id="courseList"></div></section>
+ <section class="page" id="page-materials"><h1>Kho tài liệu học tập</h1><p class="muted">Tổng hợp giáo trình, bài giảng và tài liệu tham khảo.</p><div class="toolbar"><input class="field" id="docSearch" placeholder="Tìm tên tài liệu..."><button class="btn" id="addDoc">＋ Thêm tài liệu</button><input type="file" id="docFile" accept=".pdf,.doc,.docx,.ppt,.pptx" hidden></div><div class="notice">Tài liệu tải lên chỉ được lưu trong phiên trình duyệt hiện tại ở bản demo.</div><div class="docgrid" id="docList"></div></section>
+ <section class="page" id="page-assignments"><h1>Khu vực bài tập</h1><p class="muted">Theo dõi nhiệm vụ và gửi bài tập của bạn.</p><div class="toolbar"><button class="btn" id="newTask">＋ Tạo bài tập demo</button></div><div class="tablewrap"><table><thead><tr><th>TÊN BÀI TẬP</th><th>MÔN HỌC</th><th>HẠN NỘP</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead><tbody id="taskList"></tbody></table></div></section>
+ <section class="page" id="page-quiz"><h1>Kiểm tra trắc nghiệm</h1><p class="muted">Kiểm tra kiến thức và xem kết quả ngay sau khi hoàn thành.</p><div class="notice">Bài kiểm tra mẫu gồm 5 câu hỏi về kiến thức công nghệ thông tin. Mỗi câu đúng được 2 điểm.</div><div class="quizbox" id="quizArea"><b>Bài kiểm tra kiến thức</b><p class="muted">5 câu hỏi · 10 điểm</p><button class="btn" id="startQuiz">Bắt đầu làm bài →</button></div><div class="panel" style="margin-top:15px;max-width:760px"><h2>🏆 Kết quả gần nhất</h2><div id="quizHistory" class="muted">Bạn chưa hoàn thành bài kiểm tra nào.</div></div></section>
+ <section class="page" id="page-forum"><h1>Diễn đàn sinh viên BVU</h1><p class="muted">Chia sẻ kiến thức, đặt câu hỏi và kết nối cộng đồng.</p><div class="panel" style="margin-bottom:15px"><h2>✎ Tạo chủ đề thảo luận</h2><input class="field" id="postTitle" placeholder="Tiêu đề bài viết..." style="width:100%;margin-bottom:9px"><textarea class="field" id="postBody" rows="3" placeholder="Bạn muốn chia sẻ điều gì?" style="width:100%"></textarea><button class="btn" id="publishPost" style="margin-top:9px">Đăng bài viết</button></div><div id="forumList"></div></section>
+ <section class="page" id="page-tutor"><h1>Gia sư AI</h1><p class="muted">Trợ lý học tập hỗ trợ giải đáp thắc mắc và ôn tập.</p><div class="notice">Gia sư trong bản demo sử dụng câu trả lời minh họa theo từ khóa, chưa kết nối mô hình AI trực tuyến.</div><div class="chatbox"><div class="chathead">✧ BVU AI TUTOR <span style="float:right;color:#21976b;font-size:11px">● SẴN SÀNG</span></div><div class="messages" id="chatMessages"><div class="bubble">Xin chào! Mình là gia sư AI BVU. 🎓<br><br>Mình có thể hỗ trợ HTML, CSS, JavaScript, Marketing, tiếng Anh và phương pháp học tập. Bạn muốn tìm hiểu chủ đề nào?</div></div><div class="chatinput"><input class="field" id="chatInput" placeholder="Nhập câu hỏi của bạn..." style="flex:1"><button class="btn" id="sendChat">Gửi ↑</button></div></div><div class="toolbar"><button class="btn secondary quickq" data-q="HTML là gì?">HTML là gì?</button><button class="btn secondary quickq" data-q="Giải thích CSS cơ bản">CSS cơ bản</button><button class="btn secondary quickq" data-q="JavaScript là gì?">JavaScript là gì?</button></div></section>
+ <footer>BVU LEARNING · BẢN DEMO GIAO DIỆN<br>Trường Đại học Bà Rịa – Vũng Tàu</footer>
+ </div>
+</main></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const courses=[
+{name:'Lập trình Web',cat:'IT',desc:'Làm chủ HTML, CSS và JavaScript từ cơ bản đến nâng cao.',icon:'💻',progress:65,lessons:12},
+{name:'Marketing căn bản',cat:'Business',desc:'Nghiên cứu thị trường, khách hàng và chiến lược tiếp thị.',icon:'📊',progress:35,lessons:10},
+{name:'Quản trị kinh doanh',cat:'Business',desc:'Nguyên lý quản trị và điều hành doanh nghiệp.',icon:'📈',progress:80,lessons:15},
+{name:'Cơ sở dữ liệu',cat:'IT',desc:'Tìm hiểu SQL và thiết kế cơ sở dữ liệu.',icon:'🗄️',progress:20,lessons:9},
+{name:'Tiếng Anh giao tiếp',cat:'Language',desc:'Phát triển kỹ năng nghe, nói và giao tiếp.',icon:'🌐',progress:50,lessons:14},
+{name:'Phân tích dữ liệu',cat:'IT',desc:'Kiến thức dữ liệu và tư duy phân tích.',icon:'📉',progress:10,lessons:11}];
+let docs=[['Giáo trình Lập trình Web','PDF · 2.4 MB','Lập trình Web'],['Bài giảng Marketing căn bản','PDF · 3.1 MB','Marketing'],['Tài liệu Cơ sở dữ liệu','PDF · 1.8 MB','Công nghệ thông tin'],['Đề cương Tiếng Anh','PDF · 900 KB','Ngoại ngữ']];
+let tasks=[['Bài tập HTML & CSS','Lập trình Web','10/12/2026','Đang làm'],['Bài tập Marketing','Marketing căn bản','12/12/2026','Chưa làm'],['Bài tập cơ sở dữ liệu','Cơ sở dữ liệu','15/12/2026','Chưa làm']];
+let posts=[{title:'Mọi người có tài liệu ôn tập môn Lập trình Web không?',body:'Mình đang tìm tài liệu HTML và CSS để chuẩn bị cho bài kiểm tra cuối kỳ. Ai có thể chia sẻ giúp mình không?',author:'Nguyễn Minh Anh',time:'10 phút trước',likes:4},{title:'Chia sẻ kinh nghiệm học tiếng Anh hiệu quả',body:'Mình muốn tìm một số phương pháp cải thiện kỹ năng nghe và nói. Mọi người có thể chia sẻ kinh nghiệm nhé!',author:'Trần Hoàng Nam',time:'1 giờ trước',likes:8},{title:'Hỏi về bài tập cơ sở dữ liệu',body:'Có bạn nào giải thích giúp mình sự khác nhau giữa PRIMARY KEY và FOREIGN KEY không?',author:'Lê Thu Hà',time:'Hôm qua',likes:2}];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){let t=document.createElement('div');t.textContent=s;t.style='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#15385f;color:white;padding:12px 18px;border-radius:8px;z-index:99;font-size:13px';document.body.append(t);setTimeout(()=>t.remove(),2200)}
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+n));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===n));$('sidebar').classList.remove('open');if(n==='courses')renderCourses();if(n==='materials')renderDocs();if(n==='assignments')renderTasks();if(n==='forum')renderPosts()}
+document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page||b.dataset.go)));
+$('menu').onclick=()=>$('sidebar').classList.toggle('open');
+function stats(){$('statCourses').textContent=String(courses.length).padStart(2,'0');$('statDocs').textContent=String(docs.length).padStart(2,'0');$('statTasks').textContent=String(tasks.length).padStart(2,'0')}
+function courseCard(c,i){return `<article class="course"><div class="courseart ${c.cat==='Business'?'orange':c.cat==='Language'?'teal':''}"><b>${String(i+1).padStart(2,'0')}</b><span>${c.icon}</span></div><div class="coursebody"><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><div class="progress"><span style="width:${c.progress}%"></span></div><div class="coursefoot"><span>${c.progress}% hoàn thành</span><span>${c.lessons} bài học</span></div><button class="btn" style="width:100%;margin-top:13px" onclick="alert('Đã mở khóa học: ${esc(c.name)} (bản demo)')">Vào học →</button></div></article>`}
+function renderCourses(){let q=($('courseSearch').value||'').toLowerCase(),cat=$('courseFilter').value;let data=courses.filter(c=>(c.name+' '+c.desc).toLowerCase().includes(q)&&(cat==='all'||c.cat===cat));$('courseList').innerHTML=data.map(courseCard).join('')||'<div class="empty">Không tìm thấy khóa học.</div>'}
+$('courseSearch').oninput=renderCourses;$('courseFilter').onchange=renderCourses;
+$('homeCourses').innerHTML=courses.slice(0,3).map(courseCard).join('');
+function renderDocs(){let q=($('docSearch').value||'').toLowerCase();$('docList').innerHTML=docs.filter(d=>d.join(' ').toLowerCase().includes(q)).map((d,i)=>`<div class="document"><div class="pdf">PDF</div><div><strong>${esc(d[0])}</strong><small>${esc(d[1])} · ${esc(d[2])}</small></div><button class="btn secondary" onclick="alert('Tài liệu mẫu. Hãy tải file thật lên để xem.')">Mở</button></div>`).join('')||'<div class="empty">Không tìm thấy tài liệu.</div>'}
+$('docSearch').oninput=renderDocs;$('addDoc').onclick=()=>$('docFile').click();$('docFile').onchange=e=>{let f=e.target.files[0];if(f){docs.push([f.name,(f.size/1024/1024).toFixed(2)+' MB','Tài liệu tải lên',f]);renderDocs();stats();toast('Đã thêm tài liệu vào danh sách.')}};
+function renderTasks(){$('taskList').innerHTML=tasks.map((t,i)=>`<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td><td>${esc(t[2])}</td><td><span class="tag">${esc(t[3])}</span></td><td><button class="btn secondary" onclick="uploadTask(${i})">${t[3]==='Đã nộp'?'Đã nộp':'Nộp bài'}</button></td></tr>`).join('')}
+window.uploadTask=i=>{if(tasks[i][3]==='Đã nộp')return;let f=document.createElement('input');f.type='file';f.onchange=()=>{if(f.files[0]){tasks[i][3]='Đã nộp';renderTasks();toast('Đã ghi nhận bài nộp: '+f.files[0].name)}};f.click()};
+$('newTask').onclick=()=>{let n=prompt('Tên bài tập mới:');if(n&&n.trim()){tasks.push([n.trim(),'Bài tập tự tạo','Chưa xác định','Chưa làm']);renderTasks();stats()}};
+const questions=[['HTML là viết tắt của cụm từ nào?',['HyperText Markup Language','HighText Machine Language','Hyper Transfer Main Link','Home Tool Markup Language'],0],['Thẻ nào dùng để tạo tiêu đề lớn nhất trong HTML?',['<p>','<h1>','<head>','<title>'],1],['CSS được sử dụng chủ yếu để làm gì?',['Lưu dữ liệu','Tạo cơ sở dữ liệu','Định dạng giao diện','Xử lý máy chủ'],2],['Thuộc tính nào đổi màu chữ trong CSS?',['font-style','background','text-size','color'],3],['JavaScript thường được dùng để làm gì?',['Tạo tương tác cho website','Chỉ tạo hình ảnh','Thay thế hệ điều hành','Quản lý phần cứng'],0]];
+let qi=0,answers=[];
+function startQuiz(){qi=0;answers=[];renderQuestion()}
+function renderQuestion(){let q=questions[qi];$('quizArea').innerHTML=`<div class="tag">Câu ${qi+1}/5</div><div class="progress"><span style="width:${(qi+1)*20}%"></span></div><h2 style="margin-top:22px">${esc(q[0])}</h2>${q[1].map((a,i)=>`<label class="option"><input type="radio" name="answer" value="${i}"> ${'ABCD'[i]}. ${esc(a)}</label>`).join('')}<button class="btn" id="nextQ">${qi===4?'Nộp bài':'Câu tiếp theo →'}</button>`;$('nextQ').onclick=()=>{let v=document.querySelector('input[name=answer]:checked');if(!v){toast('Vui lòng chọn đáp án!');return}answers.push(+v.value);if(qi<4){qi++;renderQuestion()}else finishQuiz()}}
+function finishQuiz(){let score=answers.reduce((s,a,i)=>s+(a===questions[i][2]?2:0),0);$('statScore').textContent=score+'/10';$('quizHistory').innerHTML=`<b style="font-size:22px;color:#e87924">${score}/10 điểm</b><br>${score>=8?'Rất tốt!':score>=5?'Khá tốt, hãy tiếp tục ôn tập!':'Hãy ôn tập và thử lại nhé.'}`;$('quizArea').innerHTML=`<div style="text-align:center;padding:20px"><div style="font-size:44px">🏆</div><h2>Hoàn thành bài kiểm tra!</h2><div style="font-size:40px;font-weight:800;color:#ef8224">${score}/10</div><p class="muted">Bạn trả lời đúng ${score/2}/5 câu.</p><button class="btn" id="retry">Làm lại bài kiểm tra</button></div>`;$('retry').onclick=startQuiz}
+$('startQuiz').onclick=startQuiz;
+function renderPosts(){$('forumList').innerHTML=posts.map((p,i)=>`<div class="forumpost"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(p.title)}</strong><span class="muted">${p.time}</span></div><p>${esc(p.body)}</p><div style="display:flex;justify-content:space-between;align-items:center"><small class="muted">👤 ${esc(p.author)}</small><button class="btn secondary" onclick="likePost(${i})">♡ ${p.likes} Thích</button></div></div>`).join('')}
+window.likePost=i=>{posts[i].likes++;renderPosts()};
+$('publishPost').onclick=()=>{let title=$('postTitle').value.trim(),body=$('postBody').value.trim();if(!title||!body){toast('Vui lòng nhập tiêu đề và nội dung!');return}posts.unshift({title,body,author:'Sinh viên BVU',time:'Vừa xong',likes:0});$('postTitle').value='';$('postBody').value='';renderPosts();toast('Đăng bài thành công!')};
+function answer(msg){if(/html|thẻ|tag/i.test(msg))return 'HTML (HyperText Markup Language) là ngôn ngữ đánh dấu dùng để xây dựng cấu trúc trang web. Ví dụ: h1 tạo tiêu đề, p tạo đoạn văn, a tạo liên kết và img hiển thị hình ảnh.';if(/css|màu|giao diện|responsive/i.test(msg))return 'CSS dùng để thiết kế giao diện website. Một số thuộc tính cơ bản: color (màu chữ), background (nền), margin (khoảng cách ngoài), padding (khoảng cách trong), display (bố cục).';if(/javascript|js|lập trình/i.test(msg))return 'JavaScript giúp website có tính tương tác, ví dụ xử lý sự kiện click, kiểm tra biểu mẫu, tạo menu và cập nhật nội dung.';if(/marketing/i.test(msg))return 'Marketing là quá trình nghiên cứu nhu cầu khách hàng và tạo ra giá trị phù hợp. Các khái niệm quan trọng gồm STP và Marketing Mix 4P.';if(/tiếng anh|english/i.test(msg))return 'Bạn có thể học từ vựng theo chủ đề, luyện nghe mỗi ngày, thực hành nói thành câu và ôn tập theo chu kỳ.';return 'Mình đã nhận được câu hỏi! Hãy cung cấp thêm tên môn học, nội dung bài học hoặc ví dụ cụ thể nhé. Gia sư hiện đang chạy ở chế độ demo.'}
+function send(){let input=$('chatInput'),msg=input.value.trim();if(!msg)return;let box=$('chatMessages');box.insertAdjacentHTML('beforeend',`<div class="bubble me">${esc(msg)}</div><div class="bubble">${esc(answer(msg))}</div>`);input.value='';box.scrollTop=box.scrollHeight}
+$('sendChat').onclick=send;$('chatInput').onkeydown=e=>{if(e.key==='Enter')send()};document.querySelectorAll('.quickq').forEach(b=>b.onclick=()=>{$('chatInput').value=b.dataset.q;send()});
+$('globalSearch').onkeydown=e=>{if(e.key==='Enter'){go('courses');$('courseSearch').value=e.target.value;renderCourses()}};
+stats();renderCourses();renderDocs();renderTasks();renderPosts();
+})();
+</script>
+</body>
+</html>
